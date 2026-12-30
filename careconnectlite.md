@@ -29,10 +29,10 @@ Further planned cases covered appointment details, scheduling, required-field va
 
 ## Portfolio demonstration
 
-[Open the dashboard source](careconnectlite-demo.html). This sanitized, AI-assisted adaptation of my dashboard contribution is standalone and demonstrates simulated role selection, staff-only UI behavior and viewing fictional appointment details. Download and open the HTML file locally to run it.
+[Open the dashboard source](careconnectlite-demo.html). This standalone portfolio adaptation of my academic dashboard contribution demonstrates simulated role selection, staff-only UI behavior and viewing fictional appointment details. Download and open the HTML file locally to run it.
 
 This is a **client-side educational demonstration**. It does not authenticate users, enforce server-side authorization, store real health information, or implement MFA or production encryption. For a production healthcare system, server-side role and object authorization, secure sessions, MFA, encryption, audit logging, testing and privacy/compliance review would be necessary.
 
 ## Related documentation
 
-The original coursework included a staff dashboard wireframe, code review, requirements, and role-based test plan. This public-facing case study summarizes my contribution without republishing teammates' code or university assignment materials.
+The original coursework included a staff dashboard wireframe, code review, requirements, and role-based test plan. This case study focuses on my contribution; teammates' code and original assignment materials are not included. See the [portfolio context](README.md#portfolio-context) for the origin of the standalone demonstrations.
