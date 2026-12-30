@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CareConnectLite Portfolio Demonstration</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#173348;background:#edf3f5}
+body{margin:0}
+header{background:#153d59;color:white;padding:1.8rem 5vw}
+header h1{margin:0 0 .3rem;font-size:1.65rem}
+header p{margin:0;color:#dceaf2}
+main{max-width:950px;margin:2rem auto;padding:0 1.2rem}
+.controls,.dashboard,.notice{background:white;border:1px solid #cedce3;border-radius:10px;padding:1.2rem;margin-bottom:1rem}
+label{font-weight:600;display:block;margin-bottom:.4rem}
+select,button{font:inherit;padding:.65rem .85rem;border-radius:6px;border:1px solid #648697;background:white;color:#173348}
+button{background:#153d59;color:white;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid #e39757;outline-offset:2px}
+.notice{border-left:4px solid #c17a31;color:#67441f}
+h2{margin:0 0 .8rem}
+table{width:100%;border-collapse:collapse;text-align:left;min-width:500px}
+th,td{border-bottom:1px solid #dce5e9;padding:.75rem}
+th{background:#e2edf3}
+.scroll{overflow:auto}
+#details{margin-top:1rem;padding:1rem;background:#edf5f7;border-radius:6px;white-space:pre-line;line-height:1.6}
+footer{max-width:950px;margin:1rem auto;padding:0 1.2rem 2rem;color:#4e6672;font-size:.88rem}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<header>
+<h1>CareConnectLite</h1><p>Student health clinic • staff dashboard demonstration</p>
+</header>
+<main>
+<section class="notice"><strong>Educational prototype:</strong> Simulated role selection and fictional appointments. This is not authentication or production-grade access control. Do not enter real patient data.</section>
+<section class="controls">
+<label for="role">Simulate a user role</label>
+<select id="role">
+<option value="student">Student</option>
+<option value="staff">Clinic staff</option>
+<option value="admin">Administrator</option>
+</select>
+<p id="status" role="status"></p>
+</section>
+<section class="dashboard" id="dashboard" hidden>
+<h2>Daily scheduled appointments</h2>
+<div class="scroll">
+<table>
+<thead><tr><th scope="col">Time</th><th scope="col">Student</th><th scope="col">Appointment</th><th scope="col">Status</th><th scope="col">Action</th></tr></thead>
+<tbody id="appointments"></tbody>
+</table>
+</div>
+<div id="details" role="status" hidden></div>
+</section>
+</main>
+<footer>Standalone AI-assisted adaptation of the individual staff dashboard contribution from an academic team project.</footer>
+<script>
+// Portfolio-only simulation. Role checks in the browser are not real security.
+const sampleAppointments = [
+  {id:1001,student:"Demo Student A",time:"9:00 AM",appointment:"General visit",status:"Scheduled",major:"Information Technology",symptoms:"Fictional sample A"},
+  {id:1002,student:"Demo Student B",time:"10:30 AM",appointment:"Follow-up",status:"Scheduled",major:"Business",symptoms:"Fictional sample B"},
+  {id:1003,student:"Demo Student C",time:"1:00 PM",appointment:"Consultation",status:"Scheduled",major:"Science",symptoms:"Fictional sample C"}
+];
+const role = document.getElementById("role");
+const dashboard = document.getElementById("dashboard");
+const rows = document.getElementById("appointments");
+const details = document.getElementById("details");
+const status = document.getElementById("status");
+function canViewDashboard(selectedRole) {
+  return selectedRole === "staff";
+}
+function viewAppointment(id, student, time, appointment, appointmentStatus, major, symptoms) {
+  if (!canViewDashboard(role.value)) return;
+  details.textContent = ["Appointment details","Appointment ID: "+id,"Student: "+student,"Time: "+time,
+    "Appointment: "+appointment,"Status: "+appointmentStatus,"Major: "+major,"Symptoms: "+symptoms].join("\n");
+  details.hidden = false;
+}
+function updateDashboard() {
+  rows.replaceChildren();
+  details.textContent = "";
+  details.hidden = true;
+  const allowed = canViewDashboard(role.value);
+  dashboard.hidden = !allowed;
+  status.textContent = allowed ? "Clinic staff dashboard available." :
+    role.value === "admin" ? "Administrator view is outside this staff-dashboard demo." :
+      "Access denied: student role cannot open the staff dashboard.";
+  if (!allowed) return;
+  for (const item of sampleAppointments) {
+    const row = document.createElement("tr");
+    for (const value of [item.time,item.student,item.appointment,item.status]) {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      row.append(cell);
+    }
+    const action = document.createElement("td");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "View";
+    button.setAttribute("aria-label", "View appointment "+item.id);
+    button.addEventListener("click", () => viewAppointment(item.id,item.student,item.time,item.appointment,item.status,item.major,item.symptoms));
+    action.append(button);
+    row.append(action);
+    rows.append(row);
+  }
+}
+role.addEventListener("change", updateDashboard);
+updateDashboard();
+</script>
+</body>
+</html>
